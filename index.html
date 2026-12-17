@@ -114,16 +114,49 @@ footer p{max-width:1240px;margin:auto;font-size:15px;border-top:1px solid #17110
  .js .rise.b{animation-delay:.12s}.js .rise.c{animation-delay:.24s}
  @keyframes rise{to{opacity:1;transform:none}}
 }
+/* ---------- motion ---------- */
+.fl{position:absolute;inset:0;z-index:-2;visibility:hidden;pointer-events:none}
+.word span{display:inline-block}
+.row i{transition:filter .2s}.row i.on{filter:brightness(1.18)}
+.play,.vid button,.more a{transition:opacity .16s,color .16s}
+.slots{display:flex;flex-wrap:wrap;gap:4px;margin-top:9px;max-width:190px}
+.slots u{width:22px;height:9px;border-radius:3px;background:#eadfd9;position:relative;overflow:hidden}
+.slots u:after{content:"";position:absolute;inset:0;background:var(--red);opacity:0;transition:opacity .18s linear;transition-delay:calc(var(--i)*.4s)}
+.is-in .slots u:after{opacity:1}
+.week ol{position:relative;padding-left:38px}
+.week ol:before,.week ol:after{content:"";position:absolute;left:5px;top:8px;bottom:0;width:4px;border-radius:2px;background:#eadfd9}
+.week ol:after{background:var(--red);transform-origin:50% 0;transform:scaleY(var(--p,1))}
+.end{position:relative;isolation:isolate;overflow:hidden}
+@media (prefers-reduced-motion:no-preference){
+ .play:active,.vid button:active{opacity:.7}
+ .hero{transition:color .16s .13s}
+ .vid video{transition:scale .7s var(--ease)}.vid:hover video{scale:1.04}
+ .more a b{transition:translate .35s var(--ease),color .16s}.more a:hover b{translate:8px 0}
+ .js .w h2,.js .lead,.js figure,.js .week li,.js .more li{opacity:0;translate:0 34px;transition:opacity .7s var(--ease),translate .9s var(--ease);transition-delay:var(--d,0s)}
+ .js tbody tr{opacity:0;transition:opacity .5s linear;transition-delay:var(--d,0s)}
+ .js .w .is-in{opacity:1;translate:0 0}
+ .js .copy h1 .l{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+ .js .copy h1 .l span{display:block;translate:0 110%;animation:up .95s var(--ease) forwards;animation-delay:calc(.1s + var(--i)*.09s)}
+ .js .copy.rise{opacity:1;transform:none;animation:none}
+ .js .copy p{opacity:0;animation:rise .8s var(--ease) .45s forwards;transform:translateY(16px)}
+ .js .row i{animation:deal .55s var(--ease) backwards;animation-delay:calc(.55s + var(--x)*.6s)}
+ @keyframes up{to{translate:0 0}}
+ @keyframes deal{from{opacity:0;translate:0 14px}}
+ .end{background:#fff!important}
+ .end:before{content:"";position:absolute;z-index:-1;left:50%;bottom:0;width:240vmax;height:240vmax;margin:0 0 -120vmax -120vmax;border-radius:50%;background:#ffd23e;scale:var(--p,1)}
+}
+@media (prefers-reduced-motion:reduce){.hero{transition:background-color .16s}.slots u:after{transition:none}}
 </style>
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');addEventListener('error',e=>{if(e.message)document.documentElement.classList.remove('js')})</script>
 </head>
 <body>
 <header class="hero" id="top">
+  <div class="fl" id="fl"></div>
   <div class="word" id="word" aria-hidden="true" lang="ko">삼겹살</div>
   <div class="bar"><span>Tosco, short-form editor</span><nav><a href="#voice">Voice-over sheet</a><a href="#edits">Real edits</a><a href="#week">How a week runs</a></nav></div>
   <div class="desk">
     <div class="copy rise">
-      <h1>One Seoul night, cut to 15 seconds</h1>
+      <h1 aria-label="One Seoul night, cut to 15 seconds"><span class="l" aria-hidden="true"><span style="--i:0">One Seoul</span></span><span class="l" aria-hidden="true"><span style="--i:1">night, cut to</span></span><span class="l" aria-hidden="true"><span style="--i:2">15 seconds</span></span></h1>
       <p>I haven’t edited food footage yet, so I drew a reel instead. It shows how I’d cut yours. Drag the timeline.</p>
     </div>
     <div class="phone rise b"><svg id="reel" viewBox="0 0 360 640" role="img" aria-label="Animated food reel: pork belly flips on a grill, a neon alley, scissors cutting meat, side dishes landing, soju pouring, a lettuce wrap being built, a silent hold, and an empty score card"></svg></div>
@@ -143,7 +176,7 @@ footer p{max-width:1240px;margin:auto;font-size:15px;border-top:1px solid #17110
   <h2>You record last, so I leave you room</h2>
   <p class="lead">Each cut would come with a sheet like this one. It tells you when to talk, for how long, and roughly how many words fit. This is the sheet for the reel above.</p>
   <table><thead><tr><th>When</th><th>Room for</th><th>On screen</th><th>What you could say</th></tr></thead><tbody id="sheet"></tbody></table>
-  <p class="after">Word counts assume about 150 words a minute. If you talk faster, tell me and I’ll cut to your pace.</p>
+  <p class="after">The boxes fill at about 150 words a minute. If you talk faster, tell me and I’ll cut to your pace.</p>
 </div></section>
 
 <section class="w edits" id="edits"><div class="in">
@@ -264,6 +297,18 @@ $('reel').innerHTML=`<defs>
 <g id="cap"><text id="ct" x="180" text-anchor="middle" font-family="Black Han Sans" fill="#fff" stroke="#17110f" stroke-width="9" paint-order="stroke" stroke-linejoin="round"></text></g>`;
 const oil=[...$('a-oil').children];
 
+/* ---------- shot change: colour bursts from behind the phone, word lands, note follows ---------- */
+const EXPO='cubic-bezier(.16,1,.3,1)';let moving=false,flA=null,base='';
+function flood(c){const r=document.documentElement.style;if(flA){flA.cancel();flA=null}if(base)r.setProperty('--flood',base);base=c;
+  if(!moving){r.setProperty('--flood',c);$('fl').style.visibility='hidden';return}
+  const h=$('top').getBoundingClientRect(),p=$('reel').getBoundingClientRect(),x=p.left+p.width/2-h.left,y=p.top+p.height/2-h.top,R=Math.hypot(Math.max(x,h.width-x),Math.max(y,h.height-y));
+  $('fl').style.background=c;$('fl').style.visibility='visible';
+  flA=$('fl').animate([{clipPath:`circle(${p.width*.4}px at ${x}px ${y}px)`},{clipPath:`circle(${R}px at ${x}px ${y}px)`}],{duration:520,easing:'cubic-bezier(.22,1,.36,1)'});
+  flA.onfinish=()=>{r.setProperty('--flood',c);$('fl').style.visibility='hidden';flA=null}}
+function shotIn(){if(!moving)return;
+  [...$('word').children].forEach((e,j)=>e.animate([{translate:'0 22%',scale:1.18,opacity:0},{translate:'0 0',scale:1,opacity:1}],{duration:520,delay:j*55,easing:EXPO,fill:'backwards'}));
+  [$('nn'),$('nt'),$('np')].forEach((e,j)=>e.animate([{opacity:0,translate:'0 18px'},{opacity:1,translate:'0 0'}],{duration:420,delay:40+j*45,easing:EXPO,fill:'backwards'}))}
+
 /* ---------- draw one moment ---------- */
 let cur=-1;
 function draw(t){
@@ -287,16 +332,16 @@ function draw(t){
   op('steam',[.5,0,.42,.3,0,0,.22,0][k]); if([0,2,3,6].includes(k)) for(let j=0;j<4;j++){const q=((t*.55+j*.25)%1);$('st'+j).setAttribute('transform',`translate(${110+j*46+Math.sin(t*2+j)*12} ${400-q*330}) scale(${.6+q})`);op('st'+j,Math.sin(q*Math.PI)*.8)}
   const c=CAPS.find(c=>t>=c[0]&&t<c[1]); op('cap',c?1:0); if(c){const z=c[0]===0?1:back(P(t,c[0],c[0]+.2)),m=c[2].match(/^(.*?) ([가-힣]+)$/),T=$('ct'); const key=c[2]; if(T.dataset.k!==key){T.dataset.k=key;T.innerHTML=m?`<tspan x="180" font-size="35">${m[1]}</tspan><tspan x="180" dy="50" font-size="50" fill="#ffd23e">${m[2]}</tspan>`:`<tspan x="180" font-size="39">${c[2]}</tspan>`} $('cap').setAttribute('transform',`translate(180 ${c[0]===0?132:104}) scale(${.6+.4*z}) translate(-180 0)`);}
   $('head').style.left=t/D*100+'%'; $('time').textContent=`0:${t.toFixed(1).padStart(4,'0')} / 0:15.0`; $('seek').value=t; $('seek').setAttribute('aria-valuetext',`${t.toFixed(1)} seconds, ${s.t}`);
-  if(k!==cur){cur=k;const r=document.documentElement.style;r.setProperty('--flood',s.flood);r.setProperty('--word',s.word);r.setProperty('--ink',s.ink);$('word').textContent=s.ko;$('nn').textContent=`Shot ${k+1} of 8`;$('nt').textContent=s.t;$('np').textContent=s.p;}
+  if(k!==cur){cur=k;const r=document.documentElement.style;r.setProperty('--word',s.word);r.setProperty('--ink',s.ink);flood(s.flood);$('word').innerHTML=[...s.ko].map(c=>`<span>${c}</span>`).join('');$('nn').textContent=`Shot ${k+1} of 8`;$('nt').textContent=s.t;$('np').textContent=s.p;[...$('rp').children].forEach((e,j)=>e.classList.toggle('on',j===k));shotIn();}
 }
 
 /* ---------- timeline, sheet, clips ---------- */
-const bar=(a,b,txt,x='')=>`<i style="left:${a/D*100}%;width:calc(${(b-a)/D*100}% - 2px);${x}">${txt}</i>`;
+const bar=(a,b,txt,x='')=>`<i style="--x:${a/D};left:${a/D*100}%;width:calc(${(b-a)/D*100}% - 2px);${x}">${txt}</i>`;
 $('rp').innerHTML=SHOTS.map(s=>bar(s.a,s.b,s.s,`background:${s.flood==='#17110f'?'#4a403b':s.flood};color:${s.flood==='#17110f'?'#fff':s.ink}`)).join('');
 $('rc').innerHTML=CAPS.map(c=>bar(c[0],c[1],c[2])).join('');
-$('rs').innerHTML=SFX.map(x=>`<i style="left:${x/D*100}%"></i>`).join('')+`<i class="hush" style="left:${12/D*100}%;right:${100-13.15/D*100}%">quiet</i>`;
+$('rs').innerHTML=SFX.map(x=>`<i style="--x:${x/D};left:${x/D*100}%"></i>`).join('')+`<i class="hush" style="--x:.8;left:${12/D*100}%;right:${100-13.15/D*100}%">quiet</i>`;
 $('rv').innerHTML=VO.filter(v=>!v.hush).map(v=>bar(v.a,v.b,'open')).join('');
-$('sheet').innerHTML=VO.map(v=>{const l=v.b-v.a;return `<tr class="${v.hush?'hush':''}"><td>0:${v.a.toFixed(1).padStart(4,'0')} to 0:${v.b.toFixed(1).padStart(4,'0')}</td><td class="num">${v.hush?'Say nothing':`About ${Math.round(l*2.5)} words`}</td><td>${v.on}</td><td>${v.hush?'Let the kitchen be heard.':v.say}</td></tr>`}).join('');
+$('sheet').innerHTML=VO.map(v=>{const l=v.b-v.a;return `<tr class="${v.hush?'hush':''}"><td>0:${v.a.toFixed(1).padStart(4,'0')} to 0:${v.b.toFixed(1).padStart(4,'0')}</td><td class="num">${v.hush?'Say nothing':`About ${Math.round(l*2.5)} words<span class="slots" aria-hidden="true">${Array.from({length:Math.round(l*2.5)},(_,i)=>`<u style="--i:${i}"></u>`).join('')}</span>`}</td><td>${v.on}</td><td>${v.hush?'Let the kitchen be heard.':v.say}</td></tr>`}).join('');
 $('grid').innerHTML=EDITS.map(e=>`<figure><div class="vid"><video src="media/${e.f}.mp4" poster="media/${e.f}.jpg" playsinline preload="none"></video><button type="button" aria-label="Play ${e.t} with sound"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l11 7-11 7z"/></svg>Play, ${e.s}</button></div><figcaption><h3>${e.t}</h3><p>${e.p}</p></figcaption></figure>`).join('');
 $('more').innerHTML=MORE_LINKS.map(m=>`<li><a href="${m.url}" target="_blank" rel="noopener"><b>${m.title}</b><span>${m.note}</span></a></li>`).join('');
 document.querySelectorAll('.vid').forEach(b=>{const v=b.querySelector('video'),p=b.querySelector('button');p.onclick=()=>{setPlay(false);document.querySelectorAll('video').forEach(o=>o!==v&&o.pause());v.controls=true;p.hidden=true;p.style.display='none';v.play()};v.onended=()=>{v.controls=false;p.hidden=false;p.style.display=''}});
@@ -304,11 +349,18 @@ document.querySelectorAll('.vid').forEach(b=>{const v=b.querySelector('video'),p
 /* ---------- clock ---------- */
 let T=0,last=0,playing=false,seen=true;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function setPlay(p){playing=p;$('pl').textContent=p?'Pause':'Play';$('pi').setAttribute('d',p?'M3 2h4v12H3zM9 2h4v12H9z':'M3 1l11 7-11 7z');if(p){last=performance.now();requestAnimationFrame(tick)}}
+function setPlay(p){playing=p;moving=p&&!calm;$('pl').textContent=p?'Pause':'Play';$('pi').setAttribute('d',p?'M3 2h4v12H3zM9 2h4v12H9z':'M3 1l11 7-11 7z');if(p){last=performance.now();requestAnimationFrame(tick)}}
 function tick(n){if(!playing)return;if(seen){T+=Math.min(.1,(n-last)/1000);if(T>=D)T=0;draw(T)}last=n;requestAnimationFrame(tick)}
 $('play').onclick=()=>setPlay(!playing);
 $('seek').oninput=e=>{setPlay(false);T=Math.min(14.95,+e.target.value);draw(T)};
 new IntersectionObserver(e=>seen=e[0].isIntersecting).observe($('reel'));
+/* ---------- scroll: reveals, the week line, the closing colour ---------- */
+document.querySelectorAll('.grid,.more,.week ol,tbody').forEach(g=>[...g.children].forEach((e,i)=>e.style.setProperty('--d',i*.08+'s')));
+const eye=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');eye.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.w h2,.lead,figure,.week li,.more li,tbody tr').forEach(e=>eye.observe(e));
+if(!calm){const ol=document.querySelector('.week ol'),en=document.querySelector('.end');let w=0;
+ const sc=()=>{w=0;const a=ol.getBoundingClientRect(),b=en.getBoundingClientRect(),H=innerHeight;ol.style.setProperty('--p',cl((H*.72-a.top)/a.height));en.style.setProperty('--p',Math.pow(cl((H-b.top)/(b.height*.8)),3))};
+ addEventListener('scroll',()=>{if(!w)w=requestAnimationFrame(sc)},{passive:true});addEventListener('resize',sc);sc()}
 const q=new URLSearchParams(location.search).get('t');
 if(q!==null){T=+q;draw(T);setPlay(false)}else if(calm){T=6.9;draw(T);setPlay(false)}else{draw(0);setPlay(true)}
 </script>
