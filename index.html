@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Seoul food reels: a cut plan by Tosco</title>
+<meta name="description" content="A 15-second food reel you can scrub, with the voice track left open, and real vertical edits by Tosco.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d9301f'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+html,body{background:#d9301f}
+*{box-sizing:border-box;margin:0}
+:root{--flood:#d9301f;--word:#b81f12;--ink:#fff;--k:#17110f;--red:#d9301f;--disp:"Black Han Sans","Arial Black",sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
+body{font:400 17px/1.6 "Gothic A1",system-ui,sans-serif;color:var(--k);overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:#ffd23e;color:#17110f}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:400;letter-spacing:-.01em;text-wrap:balance}
+:focus-visible{outline:3px solid #ffd23e;outline-offset:3px;border-radius:4px}
+
+/* hero = the edit desk */
+.hero{position:relative;min-height:100vh;min-height:100svh;background:var(--flood);color:var(--ink);overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;isolation:isolate}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px clamp(20px,4vw,56px);font-weight:700;font-size:15px}
+.bar nav{display:flex;gap:26px}.bar a{text-decoration:none}.bar nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.word{position:absolute;z-index:-1;left:50%;top:43%;transform:translate(-50%,-50%);font:400 clamp(200px,41vw,640px)/.8 var(--disp);color:var(--word);white-space:nowrap;pointer-events:none;user-select:none}
+.desk{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(24px,4vw,72px);align-items:center;padding:0 clamp(20px,4vw,56px)}
+.copy h1{font-size:clamp(40px,4.7vw,76px);line-height:.98}
+.copy p{max-width:34ch;margin-top:20px;font-weight:500}
+.phone{position:relative;height:min(58vh,580px);min-height:400px;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#17110f;box-shadow:0 0 0 7px #17110f,0 0 0 8px rgba(255,255,255,.16),0 30px 60px -18px rgba(0,0,0,.5)}
+.phone svg{display:block;width:100%;height:100%}
+.now{justify-self:end;width:min(100%,290px)}
+.now .n{font:400 15px/1 var(--disp);opacity:.85}
+.now h2{font-size:30px;line-height:1.08;margin:10px 0 10px}
+.now p{font-weight:500;font-size:16px;line-height:1.5;min-height:6em}
+
+/* timeline */
+.tl{box-shadow:0 0 0 1px rgba(255,255,255,.12);margin:22px clamp(20px,4vw,56px) 26px;background:#17110f;color:#f6efe9;border-radius:16px;padding:12px 16px 14px;display:grid;grid-template-columns:auto 1fr;gap:0 16px}
+.play{grid-row:1;align-self:center;display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;font:700 14px/1 "Gothic A1",sans-serif;min-height:44px;padding:0 4px;cursor:pointer}
+.play svg{width:16px;height:16px;fill:currentColor}
+.time{align-self:center;justify-self:end;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;color:#c9beb6}
+.labels{display:grid;grid-template-rows:repeat(4,30px);font-size:13px;font-weight:500;color:#c9beb6;align-items:center;min-width:74px}
+.tracks{position:relative;display:grid;grid-template-rows:repeat(4,30px);align-items:center}
+.row{position:relative;height:24px}
+.row i{position:absolute;top:0;bottom:0;border-radius:5px;font:500 12.5px/24px "Gothic A1",sans-serif;padding:0 8px;white-space:nowrap;overflow:hidden;font-style:normal;transition:opacity .2s}
+.row.cap i{background:#f6efe9;color:#17110f}
+.row.sfx i{width:4px!important;padding:0;background:#ffd23e;border-radius:2px;margin-left:-2px}
+.row.sfx i.hush{width:auto!important;margin:0;background:none;border:1px solid #6d615a;color:#c9beb6;padding:0 8px;line-height:22px}
+.row.vo i{border:1.5px dashed #ff8d7d;color:#ffb3a7;line-height:21px}
+.head{position:absolute;top:-6px;bottom:-4px;width:2px;background:#fff;pointer-events:none}
+.head:before{content:"";position:absolute;left:-6px;top:-6px;width:14px;height:14px;border-radius:50%;background:#fff}
+.tracks input{position:absolute;inset:-6px 0 -4px;width:100%;height:calc(100% + 10px);margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.tracks:focus-within{outline:3px solid #ffd23e;outline-offset:6px;border-radius:4px}
+
+/* body sections */
+section.w{background:#fff;padding:clamp(80px,11vw,150px) clamp(20px,4vw,56px)}
+.in{max-width:1240px;margin:auto}
+.w h2{font-size:clamp(38px,5.6vw,84px);line-height:.98;max-width:15ch}
+.lead{font-size:clamp(18px,1.5vw,21px);line-height:1.55;max-width:56ch;margin-top:22px}
+table{width:100%;border-collapse:collapse;margin-top:56px;text-align:left}
+th{font-weight:700;font-size:15px;padding:0 20px 12px 0;border-bottom:3px solid var(--k)}
+td{padding:20px 20px 20px 0;border-bottom:1px solid #ded6d1;vertical-align:top}
+td:first-child,td.num{font:400 22px/1.3 var(--disp);white-space:nowrap}
+tr.hush td{color:#77695f}
+.after{margin-top:26px;max-width:62ch}
+
+.edits{background:#17110f!important;color:#f6efe9}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px}
+figure{min-width:0}
+.vid{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:9/16}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.vid button{position:absolute;inset:0;width:100%;background:linear-gradient(transparent 60%,rgba(0,0,0,.55));border:0;color:#fff;cursor:pointer;display:flex;align-items:flex-end;padding:16px;font:700 15px/1 "Gothic A1",sans-serif;gap:10px}
+.vid button svg{width:15px;height:15px;fill:#fff}
+.vid button:focus-visible{outline-offset:-5px}
+figcaption h3{font-size:24px;line-height:1.1;margin:18px 0 8px}
+figcaption p{font-size:16px;line-height:1.5;color:#d8cec7}
+.rights{margin-top:44px;font-size:15px;color:#b9ada5;max-width:78ch}
+.more{list-style:none;padding:0;margin-top:56px;border-top:1px solid #4a403b}
+.more a{display:flex;justify-content:space-between;gap:24px;padding:20px 0;border-bottom:1px solid #4a403b;text-decoration:none;font-weight:500}
+.more a b{font:400 22px/1.2 var(--disp)}.more a span{color:#d8cec7;text-align:right}
+.more a:hover b{color:#ffd23e}
+
+.week{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,110px);align-items:start}
+.week ol{list-style:none;padding:0}
+.week li{padding:0 0 30px;margin-bottom:30px;border-bottom:1px solid #ded6d1}
+.week li:last-child{border:0;margin:0;padding:0}
+.week h3{font-size:27px;line-height:1.1;margin-bottom:8px}
+
+.end{background:#ffd23e!important}
+.end h2{max-width:13ch}
+footer{background:#ffd23e;padding:0 clamp(20px,4vw,56px) 40px}
+footer p{max-width:1240px;margin:auto;font-size:15px;border-top:1px solid #17110f;padding-top:20px}
+
+@media (max-height:780px) and (min-width:901px){.phone{height:52vh;min-height:340px}.tl{margin-top:14px;margin-bottom:14px}.copy h1{font-size:clamp(36px,4vw,56px)}}
+@media (max-width:900px){
+ .bar nav a:not(:last-child){display:none}
+ .hero{display:flex;flex-direction:column;gap:22px}.bar{order:0}.desk{display:contents}.copy{order:1;padding:0 20px}.phone{order:2;align-self:center}.tl{order:3;margin-block:0!important}.now{order:4;padding:0 20px 34px}
+ .copy h1{font-size:clamp(42px,12vw,64px)}
+ .phone{height:auto;width:min(62vw,290px);min-height:0}
+ .word{top:52%;font-size:62vw}
+ .now{width:100%}.now p{min-height:4.6em}
+ .tl{padding:10px 12px 14px;gap:0 10px;margin-inline:12px}
+ .labels{min-width:58px}.row i{padding:0 5px;font-size:11.5px}
+ .grid{grid-template-columns:1fr 1fr;gap:28px 14px}
+ .week{grid-template-columns:1fr}
+ table,tbody,tr,td{display:block}thead{display:none}
+ td{border:0;padding:0 0 4px}tr{padding:20px 0;border-bottom:1px solid #ded6d1}
+ td.num{font-size:18px;color:var(--red)}
+ .more a{flex-direction:column;gap:4px}.more a span{text-align:left}
+}
+@media (max-width:560px){figcaption h3{font-size:20px}.row i{font-size:0!important}}
+@media (prefers-reduced-motion:no-preference){
+ .js .rise{opacity:0;transform:translateY(26px);animation:rise .9s var(--ease) forwards}
+ .js .rise.b{animation-delay:.12s}.js .rise.c{animation-delay:.24s}
+ @keyframes rise{to{opacity:1;transform:none}}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="word" id="word" aria-hidden="true" lang="ko">삼겹살</div>
+  <div class="bar"><span>Tosco, short-form editor</span><nav><a href="#voice">Voice-over sheet</a><a href="#edits">Real edits</a><a href="#week">How a week runs</a></nav></div>
+  <div class="desk">
+    <div class="copy rise">
+      <h1>One Seoul night, cut to 15 seconds</h1>
+      <p>I haven’t edited food footage yet, so I drew a reel instead. It shows how I’d cut yours. Drag the timeline.</p>
+    </div>
+    <div class="phone rise b"><svg id="reel" viewBox="0 0 360 640" role="img" aria-label="Animated food reel: pork belly flips on a grill, a neon alley, scissors cutting meat, side dishes landing, soju pouring, a lettuce wrap being built, a silent hold, and an empty score card"></svg></div>
+    <div class="now rise c" aria-live="off"><div class="n" id="nn"></div><h2 id="nt"></h2><p id="np"></p></div>
+  </div>
+  <div class="tl rise c">
+    <button class="play" id="play" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="pi" d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><span id="pl">Pause</span></button>
+    <div class="time" id="time">0:00.0 / 0:15.0</div>
+    <div class="labels"><span>Picture</span><span>Captions</span><span>Sounds</span><span>Your voice</span></div>
+    <div class="tracks"><div class="row pic" id="rp"></div><div class="row cap" id="rc"></div><div class="row sfx" id="rs"></div><div class="row vo" id="rv"></div><div class="head" id="head"></div>
+      <input id="seek" type="range" min="0" max="15" step="0.05" value="0" aria-label="Scrub the reel, in seconds"></div>
+  </div>
+</header>
+
+<main>
+<section class="w" id="voice"><div class="in">
+  <h2>You record last, so I leave you room</h2>
+  <p class="lead">Each cut would come with a sheet like this one. It tells you when to talk, for how long, and roughly how many words fit. This is the sheet for the reel above.</p>
+  <table><thead><tr><th>When</th><th>Room for</th><th>On screen</th><th>What you could say</th></tr></thead><tbody id="sheet"></tbody></table>
+  <p class="after">Word counts assume about 150 words a minute. If you talk faster, tell me and I’ll cut to your pace.</p>
+</div></section>
+
+<section class="w edits" id="edits"><div class="in">
+  <h2>Real edits, with sound</h2>
+  <p class="lead">None of these is food. They show pace, captions and transitions on real footage, which is what your reels need most.</p>
+  <div class="grid" id="grid"></div>
+  <ul class="more" id="more"></ul>
+  <p class="rights">These are practice and spec edits, not paid client work. The footage belongs to its original owners. “40,000 messages” and “999 things” use videos by Daniel Dalen, who isn’t connected to this page.</p>
+</div></section>
+
+<section class="w" id="week"><div class="in week">
+  <div><h2>How a week runs</h2><p class="lead">Two to four reels a week, each first cut back in 24 to 48 hours.</p></div>
+  <ol>
+    <li><h3>You drop the footage</h3><p>Google Drive or Dropbox, one folder per place. Add the name, the area and the one thing you’d tell a friend about it.</p></li>
+    <li><h3>I send the cut and the voice sheet</h3><p>9:16, with captions clear of the app buttons. The first shot is always the best shot, not the front door.</p></li>
+    <li><h3>You record</h3><p>A phone is fine. Read it in your own words and ignore my word count if the line is good.</p></li>
+    <li><h3>I fit your voice and export</h3><p>Cuts move to match what you said, and music drops under you. If you want a trending sound, I’ll also send a version without music so you can add it in the app.</p></li>
+  </ol>
+</div></section>
+
+<section class="w end"><div class="in">
+  <h2>Send me one night’s footage</h2>
+  <p class="lead">Start with the paid test. You’ll get one finished reel and its voice sheet, and you can judge me on real food. Reply on Upwork and I’ll send a folder link.</p>
+</div></section>
+</main>
+<footer><p>Made by Tosco for a job application. The reel is drawn in code. The bars, dishes and score in it are made up.</p></footer>
+
+<script>
+/* ------------------------------------------------------------------
+   ADD MORE WORK HERE. Copy a line, change the three values, save.
+   ------------------------------------------------------------------ */
+const MORE_LINKS = [
+  {title:'Animation reel', note:'Character animation, 3D and story shorts', url:'https://farmeth.github.io/tosco-showreel/'},
+  {title:'Talking head with graphics', note:'20-second vertical edit', url:'https://farmeth.github.io/video-uploads/better_hands.html'},
+];
+const EDITS = [
+  {f:'frontier', t:'Frontier', s:'1:08', p:'The fastest one, with about one cut a second. Captions land on the spoken word.'},
+  {f:'crazy', t:'Crazy', s:'0:30', p:'Big animated words behind the speaker, then punch-ins.'},
+  {f:'messages', t:'40,000 messages', s:'0:40', p:'Spinning transitions carry the rush. Then it all stops for one honest line.'},
+  {f:'things', t:'999 things', s:'0:31', p:'Whip moves on handheld street footage, close to how a food walk is filmed.'},
+];
+
+/* ---------- the reel, as data ---------- */
+const D=15;
+const SHOTS=[
+ {a:0,   b:1.4, ko:'삼겹살', flood:'#d9301f', word:'#bd2415', ink:'#fff', t:'Start on the flip', p:'The hook is the best sound on the table. No logo, no street, no “hi guys”. The caption is there from frame one.', s:'Flip'},
+ {a:1.4, b:2.8, ko:'서울',   flood:'#23206b', word:'#312d8c', ink:'#fff', t:'Now say where we are', p:'Place comes second, once they’re already hungry. A quick push down the alley, and your voice comes in.', s:'Alley'},
+ {a:2.8, b:5.2, ko:'가위',   flood:'#f0643c', word:'#dc4f27', ink:'#17110f', t:'Cut when the scissors cut', p:'Four snips, four beats. The kitchen sound is the rhythm, so the music can sit low under you.', s:'Scissors'},
+ {a:5.2, b:7.4, ko:'반찬',   flood:'#11764a', word:'#0d6440', ink:'#fff', t:'Let the table fill up', p:'One dish per beat. Anyone new to Korean food gets the caption in both languages.', s:'Side dishes'},
+ {a:7.4, b:9.6, ko:'소주',   flood:'#8ed6c3', word:'#74c4af', ink:'#17110f', t:'Give the eye a rest', p:'One slow pour after eleven quick beats. Fast only feels fast next to something slow.', s:'Pour'},
+ {a:9.6, b:12,  ko:'쌈',     flood:'#f6b92f', word:'#e5a517', ink:'#17110f', t:'Build the bite', p:'Leaf, rice, pork, garlic, sauce. Each lands on its own sound, so people want the next one.', s:'Wrap'},
+ {a:12,  b:13.2,ko:'',      flood:'#17110f', word:'#2a211d', ink:'#fff', t:'Then go quiet', p:'No music, no caption, no voice. One second of nothing before the bite makes the bite louder.', s:'Hold'},
+ {a:13.2,b:15,  ko:'맛',     flood:'#d9301f', word:'#bd2415', ink:'#fff', t:'The score is yours', p:'The reel ends on your verdict in your voice. I leave the number blank until you record it.', s:'Score'},
+];
+const CAPS=[[0,1.3,'Wait for the flip'],[1.5,2.7,'Seoul, 11:40 pm'],[2.95,5.1,'pork belly 삼겹살'],[5.35,7.3,'side dishes 반찬'],[7.55,9.5,'first pour 소주'],[9.75,11.9,'one bite only 쌈']];
+const SNIP=[3.2,3.7,4.2,4.7], PLATE=[5.35,5.62,5.89,6.16,6.43,6.7], LAY=[9.8,10.2,10.6,11,11.4];
+const SFX=[.55,...SNIP,...PLATE,7.9,9.2,...LAY,13.25];
+const VO=[
+ {a:1.4,b:2.8,on:'The alley',say:'The area, and how you found this place.'},
+ {a:2.8,b:7.4,on:'Scissors, then side dishes',say:'What you ordered, and the one thing that surprised you.'},
+ {a:7.4,b:12, on:'The pour, then the wrap',say:'What you’re drinking and how to eat it like a local.'},
+ {a:12, b:13.2,on:'The hold before the bite',hush:1},
+ {a:13.2,b:15,on:'The empty score card',say:'Your score, and who should go.'},
+];
+
+/* ---------- drawing helpers ---------- */
+const $=id=>document.getElementById(id), cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), P=(t,a,b)=>cl((t-a)/(b-a));
+const out=x=>1-Math.pow(1-x,3), back=x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2), io=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const rnd=s=>{const x=Math.sin(s*127.1)*43758.5;return x-Math.floor(x)};
+const tr=(id,x,y,s=1,r=0,sy=s)=>$(id).setAttribute('transform',`translate(${x} ${y}) rotate(${r}) scale(${s} ${sy})`);
+const op=(id,o)=>$(id).setAttribute('opacity',o);
+
+const steel=(r=330)=>`<rect width="360" height="640" fill="#b9c0c2"/>${Array.from({length:16},(_,i)=>`<circle cx="180" cy="330" r="${r-i*21}" fill="none" stroke="${i%2?'#c9cfd0':'#aab2b4'}" stroke-width="10"/>`).join('')}<path d="M0 0L360 260V0Z" fill="#fff" opacity=".13"/>`;
+const grill=(r)=>`<circle cy="${r*.05}" r="${r*1.06}" fill="#17110f" opacity=".3"/><circle r="${r*1.04}" fill="#5d6468"/><circle r="${r}" fill="#26201e"/><circle r="${r*.93}" fill="#3a2a25"/><circle r="${r*.8}" fill="url(#ember)"/>${Array.from({length:15},(_,i)=>{const y=(i-7)*r*.125,h=Math.sqrt(Math.max(0,(r*.93)**2-y*y));return `<rect x="${-h}" y="${y-r*.022}" width="${2*h}" height="${r*.044}" rx="3" fill="#15100e"/>`}).join('')}`;
+const pork=(w,h,c)=>{const raw=c==='raw';const m=raw?'#e58a84':'#9c4a26',f=raw?'#fbe9df':'#e8b273',d=raw?'#d06e6a':'#6f2f16';
+ const wave=(y,k)=>`M${-w/2} ${y} C${-w/4} ${y-k} ${-w/8} ${y+k} 0 ${y} S${w/3} ${y-k} ${w/2} ${y+k*.4}`;
+ return `<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h*.26}" fill="${m}"/><g fill="none" stroke-linecap="round" clip-path="inset(0)"><path d="${wave(-h*.2,h*.1)}" stroke="${f}" stroke-width="${h*.17}"/><path d="${wave(h*.16,h*.12)}" stroke="${f}" stroke-width="${h*.12}"/><path d="${wave(h*.37,h*.05)}" stroke="${d}" stroke-width="${h*.06}"/></g>${raw?'':Array.from({length:Math.max(2,Math.round(w/34))},(_,i,)=>`<rect x="${-w/2+12+i*34}" y="${-h/2+3}" width="7" height="${h-6}" rx="3" fill="#43190b" opacity=".55" transform="rotate(8)"/>`).join('')}`};
+const leaf=`<path d="M0 -150C60 -165 120 -120 138 -60C165 -10 150 70 105 112C70 150 20 158 -10 150C-70 156 -125 115 -140 55C-162 0 -140 -75 -98 -112C-70 -145 -35 -142 0 -150Z" fill="#3f9b3c"/><path d="M0 -126C50 -138 100 -100 114 -50C136 -8 124 58 86 94C58 124 16 132 -8 124C-58 130 -104 96 -116 46C-134 0 -116 -62 -82 -93C-58 -120 -30 -118 0 -126Z" fill="#62bb4f"/><g stroke="#bfe59a" stroke-width="5" fill="none" stroke-linecap="round"><path d="M-4 128C2 60 -4 -20 4 -112"/><path d="M0 70C40 50 70 40 96 20M0 70C-40 52 -70 40 -100 24M0 10C34 -10 60 -26 84 -54M0 10C-34 -10 -60 -28 -84 -54"/></g>`;
+const bowl=(c)=>`<ellipse cx="4" cy="8" rx="47" ry="47" fill="#17110f" opacity=".28"/><circle r="46" fill="#f5f3ee"/><circle r="39" fill="#dcd8cf"/><circle r="37" fill="#f0ede6"/>${c}`;
+const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const BAN=[
+ bowl(R(14,i=>`<path d="M${rnd(i)*44-26} ${rnd(i+9)*40-22}q10 ${rnd(i+3)*14-7} 20 2q-6 10 -18 7z" fill="${i%3?'#c92f17':'#e8693a'}"/>`)+R(5,i=>`<circle cx="${rnd(i+40)*40-20}" cy="${rnd(i+50)*40-20}" r="2.5" fill="#f7d9a0"/>`)),
+ bowl(R(13,i=>`<path d="M${rnd(i)*36-24} ${rnd(i+5)*40-18}q12 ${rnd(i+2)*22-11} 24 0" stroke="#f3e2a8" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="${rnd(i)*36-24}" cy="${rnd(i+5)*40-18}" r="4" fill="#e5b83a"/>`)),
+ bowl(R(13,i=>`<path d="M${rnd(i+7)*26-25} ${rnd(i+15)*34-17}q8 -10 14 2t9 3" stroke="${i%2?'#1f6b34':'#2f8a42'}" stroke-width="6" fill="none" stroke-linecap="round"/>`)+R(8,i=>`<circle cx="${rnd(i+40)*44-22}" cy="${rnd(i+60)*44-22}" r="1.8" fill="#f7ecc9"/>`)),
+ bowl(R(6,i=>`<circle cx="${Math.cos(i*1.05)*17}" cy="${Math.sin(i*1.05)*17}" r="14" fill="#ffd740" stroke="#e8b818" stroke-width="2"/>`)+`<circle r="14" fill="#ffe063" stroke="#e8b818" stroke-width="2"/>`),
+ bowl(R(9,i=>`<rect x="${rnd(i+3)*34-26}" y="${rnd(i+21)*38-22}" width="24" height="10" rx="3" fill="${i%2?'#cf8d4c':'#e3ab69'}" transform="rotate(${rnd(i)*80-40})"/>`)+R(5,i=>`<circle cx="${rnd(i+70)*36-18}" cy="${rnd(i+80)*36-18}" r="3" fill="#3f9b3c"/>`)),
+ bowl(R(10,i=>`<ellipse cx="${rnd(i+11)*40-20}" cy="${rnd(i+31)*40-20}" rx="9" ry="6.5" fill="#fffaf0" stroke="#e0d3b4" stroke-width="1.5" transform="rotate(${rnd(i)*60-30})"/>`)),
+];
+const BP=[[84,186],[276,186],[306,352],[270,508],[90,508],[54,352]];
+const SIGN=[[14,90,58,190,'고기','#ff3b2f'],[288,60,58,210,'호프','#ffd23e'],[78,190,38,120,'국수','#38e0c8'],[246,196,38,118,'치킨','#ff7ac2'],[122,238,24,66,'술','#ffd23e'],[216,242,24,62,'밥','#ff5a3c']];
+
+$('reel').innerHTML=`<defs>
+<radialGradient id="ember"><stop offset="0" stop-color="#ff7a2e"/><stop offset=".6" stop-color="#b5371a"/><stop offset="1" stop-color="#3a2a25"/></radialGradient>
+<radialGradient id="spot"><stop offset="0" stop-color="#6a4c34"/><stop offset="1" stop-color="#17110f"/></radialGradient>
+<linearGradient id="night" x2="0" y2="1"><stop offset="0" stop-color="#0e0d33"/><stop offset=".5" stop-color="#2b2770"/><stop offset="1" stop-color="#100f30"/></linearGradient>
+<linearGradient id="glass" x2="1"><stop offset="0" stop-color="#1c7d45"/><stop offset=".35" stop-color="#5fd08b"/><stop offset=".5" stop-color="#249a57"/><stop offset="1" stop-color="#12633a"/></linearGradient>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="13"/></filter>
+<clipPath id="cup"><path d="M-52 -62H52L40 62H-40Z"/></clipPath></defs>
+<g id="s0">${steel()}<g transform="translate(180 340)">${grill(206)}</g><ellipse id="a-sh" rx="118" ry="44" fill="#000" opacity=".35"/><g id="a-raw">${pork(236,96,'raw')}</g><g id="a-done">${pork(236,96,'done')}</g><g id="a-oil">${R(18,i=>`<circle r="${2+rnd(i)*4}" fill="#ffe2a1"/>`)}</g></g>
+<g id="s1"><rect width="360" height="640" fill="url(#night)"/><g id="b-far"><path d="M130 320L180 286L230 320V372H130Z" fill="#e8482d"/><path d="M147 308L163 297V372H147ZM197 297L213 308V372H197Z" fill="#ffd9a0"/><rect x="130" y="330" width="100" height="42" fill="#ffb54a"/><g fill="#3b1a12"><circle cx="156" cy="346" r="6"/><path d="M147 372q9 -24 18 0z"/><circle cx="182" cy="346" r="6"/><path d="M173 372q9 -24 18 0z"/><circle cx="206" cy="346" r="6"/><path d="M197 372q9 -24 18 0z"/></g><ellipse cx="180" cy="350" rx="110" ry="60" fill="#ffb54a" opacity=".3" filter="url(#soft)"/></g>
+ <path d="M0 640L130 372H230L360 640Z" fill="#191746"/><path d="M0 0L130 250V372L0 640ZM360 0L230 250V372L360 640Z" fill="#141238"/><g id="b-wet" opacity=".55"><path d="M60 640L140 380H162L120 640ZM300 640L222 380H205L246 640Z" fill="#ff5a3c" filter="url(#soft)"/><path d="M160 640L174 380H188L206 640Z" fill="#ffd23e" filter="url(#soft)"/></g>
+ ${SIGN.map(([x,y,w,h,t,c],i)=>`<g id="b-${i}"><rect x="${x-8}" y="${y-8}" width="${w+16}" height="${h+16}" rx="12" fill="${c}" opacity=".35" filter="url(#soft)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w*.12}" fill="${i%2?'#17110f':c}" stroke="${c}" stroke-width="${w*.07}"/>${[...t].map((ch,j)=>`<text x="${x+w/2}" y="${y+h*(t.length>1?.36+j*.42:.64)}" font-size="${w*.78}" text-anchor="middle" fill="${i%2?c:'#fff'}" font-family="Black Han Sans">${ch}</text>`).join('')}</g>`).join('')}</g>
+<g id="s2">${steel()}<g transform="translate(180 350)">${grill(250)}</g>${R(5,i=>`<g id="c-${i}"><ellipse cx="3" cy="9" rx="33" ry="58" fill="#000" opacity=".3"/><g transform="rotate(90)">${pork(112,58,'done')}</g></g>`)}
+ <g id="c-sc"><g id="c-up"><path d="M0 0L-150 -10Q-168 0 -150 8L0 14Z" fill="#e9eef0"/><path d="M0 0L-150 -10L-156 -4L0 7Z" fill="#fff"/><path d="M0 4C40 10 60 34 92 40" stroke="#d9301f" stroke-width="17" fill="none" stroke-linecap="round"/><ellipse cx="122" cy="52" rx="35" ry="24" fill="none" stroke="#d9301f" stroke-width="15" transform="rotate(16 122 52)"/></g><g id="c-dn"><path d="M0 0L-150 10Q-168 0 -150 -8L0 -14Z" fill="#c4cdd1"/><path d="M0 -4C40 -10 60 -34 92 -40" stroke="#b81f12" stroke-width="17" fill="none" stroke-linecap="round"/><ellipse cx="122" cy="-52" rx="35" ry="24" fill="none" stroke="#b81f12" stroke-width="15" transform="rotate(-16 122 -52)"/></g><circle r="8" fill="#7b868b"/></g></g>
+<g id="s3"><g id="d-t">${steel()}<g transform="translate(180 348)">${grill(84)}<g transform="rotate(-14) translate(0 -20)">${pork(104,34,'done')}</g><g transform="rotate(10) translate(4 26)">${pork(96,32,'done')}</g></g></g>${BAN.map((b,i)=>`<g id="d-${i}">${b}</g>`).join('')}</g>
+<g id="s4"><rect width="360" height="640" fill="#bfeadd"/><circle cx="90" cy="180" r="66" fill="#d8f5ec"/><circle cx="310" cy="300" r="40" fill="#d8f5ec"/><rect y="498" width="360" height="142" fill="#a5572f"/><rect y="498" width="360" height="11" fill="#c97443"/>
+ <g id="e-g2"><path d="M-40 -48H40L31 48H-31Z" fill="#fff" opacity=".55"/><path d="M-35 -8H35L30 43H-30Z" fill="#eafcff"/><path d="M-40 -48H40L31 48H-31Z" fill="none" stroke="#fff" stroke-width="4"/></g>
+ <g transform="translate(150 434)"><ellipse cy="66" rx="60" ry="8" fill="#6b3216" opacity=".5"/><path d="M-52 -62H52L40 62H-40Z" fill="#fff" opacity=".45"/><g clip-path="url(#cup)"><rect id="e-liq" x="-60" width="120" height="130" fill="#eafcff"/><ellipse id="e-top" rx="52" ry="7" fill="#fff"/></g><path d="M-52 -62H52L40 62H-40Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M-37 -44L-30 40" stroke="#fff" stroke-width="6" opacity=".8" stroke-linecap="round"/></g>
+ <path id="e-st" stroke="#f3feff" stroke-width="10" fill="none" stroke-linecap="round"/>
+ <g id="e-b"><path d="M-16 0H16V52C16 78 46 84 46 124V318Q46 334 30 334H-30Q-46 334 -46 318V124C-46 84 -16 78 -16 52Z" fill="url(#glass)"/><rect x="-19" y="-4" width="38" height="20" rx="4" fill="#e9eef0"/><rect x="-46" y="150" width="92" height="112" fill="#fff"/><rect x="-46" y="150" width="92" height="14" fill="#d9301f"/><text y="232" text-anchor="middle" font-size="44" fill="#11764a" font-family="Black Han Sans">소주</text></g></g>
+<g id="s5"><rect width="360" height="640" fill="#f6b92f"/>${R(9,i=>`<rect x="${i*44-14}" width="20" height="640" fill="#f9c750"/>`)}<ellipse cx="184" cy="352" rx="150" ry="152" fill="#8a5a06" opacity=".35"/><g transform="translate(180 336)">${leaf}</g>
+ <g id="f-0"><ellipse rx="66" ry="46" fill="#fffdf6"/>${R(34,i=>`<ellipse cx="${rnd(i)*104-52}" cy="${rnd(i+30)*64-32}" rx="7" ry="3.6" fill="${i%2?'#fff':'#ece5d3'}" transform="rotate(${rnd(i+8)*50-25})"/>`)}</g>
+ <g id="f-1"><g transform="rotate(-12)">${pork(122,52,'done')}</g></g><g id="f-2">${R(3,i=>`<ellipse cx="${i*27-27}" cy="${i%2*10}" rx="16" ry="11" fill="#fff8e2" stroke="#dcc995" stroke-width="2.5"/>`)}</g>
+ <g id="f-3"><path d="M-30 4Q-26 -20 2 -18Q30 -20 32 2Q28 20 0 18Q-28 20 -30 4Z" fill="#a52b13"/><path d="M-16 -4Q0 -14 16 -5" stroke="#d65a35" stroke-width="5" fill="none" stroke-linecap="round"/></g><g id="f-4">${R(7,i=>`<circle cx="${(i%4)*20-30+(i>3)*10}" cy="${i>3?10:-8}" r="9" fill="#58b34a" stroke="#d8f0b8" stroke-width="4.5"/>`)}</g></g>
+<g id="s6"><rect width="360" height="640" fill="#17110f"/><circle cx="180" cy="320" r="270" fill="url(#spot)"/><g id="g-w"><ellipse cx="0" cy="104" rx="104" ry="18" fill="#000" opacity=".5"/><path d="M-96 22C-112 -50 -56 -108 2 -106C64 -108 112 -48 98 24C92 78 48 104 0 102C-50 104 -90 78 -96 22Z" fill="#3f9b3c"/><path d="M-96 22C-70 -30 -20 -50 20 -40C60 -30 84 0 98 24C92 78 48 104 0 102C-50 104 -90 78 -96 22Z" fill="#62bb4f"/><path d="M-78 34C-40 0 10 -14 84 26M-40 80C-20 40 10 20 44 12M30 92C30 60 40 40 62 24" stroke="#bfe59a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-34 -84C-14 -100 26 -100 44 -82C30 -66 -16 -64 -34 -84Z" fill="#9c4a26"/><circle cx="18" cy="-84" r="9" fill="#fff8e2"/><circle cx="-12" cy="-86" r="7" fill="#a52b13"/></g></g>
+<g id="s7"><rect width="360" height="640" fill="#d9301f"/><circle cx="180" cy="300" r="132" fill="none" stroke="#b81f12" stroke-width="20"/><circle id="h-r" cx="180" cy="300" r="132" fill="none" stroke="#ffd23e" stroke-width="20" stroke-linecap="round" transform="rotate(-90 180 300)" stroke-dasharray="829"/><rect id="h-c" x="98" y="336" width="62" height="10" fill="#fff"/><text x="168" y="346" font-size="72" fill="#fff" font-family="Black Han Sans">/10</text><text x="180" y="496" font-size="30" text-anchor="middle" fill="#fff" font-family="Black Han Sans">your score here</text></g>
+<g id="steam" filter="url(#soft)" opacity=".5">${R(4,i=>`<ellipse id="st${i}" rx="26" ry="54" fill="#fff"/>`)}</g>
+<g id="cap"><text id="ct" x="180" text-anchor="middle" font-family="Black Han Sans" fill="#fff" stroke="#17110f" stroke-width="9" paint-order="stroke" stroke-linejoin="round"></text></g>`;
+const oil=[...$('a-oil').children];
+
+/* ---------- draw one moment ---------- */
+let cur=-1;
+function draw(t){
+  const i=Math.max(0,SHOTS.findIndex(s=>t<s.b)); const k=t>=D?7:i, s=SHOTS[k], u=t-s.a;
+  for(let j=0;j<8;j++) $('s'+j).style.display=j===k?'':'none';
+  const punch=1+.1*(1-out(P(u,0,.28))); $('s'+k).setAttribute('transform',`translate(180 320) scale(${punch}) translate(-180 -320)`);
+  if(k===0){const f=P(t,.28,.72), up=Math.sin(f*Math.PI), sc=1+up*.28, sy=Math.abs(Math.cos(f*Math.PI))*sc, land=1+.06*Math.sin(P(t,.72,.95)*Math.PI);
+    tr('a-raw',180,336-up*70,sc,-9,Math.max(.03,sy)); tr('a-done',180,336-up*70,sc*land,-9,Math.max(.03,sy)*land); op('a-raw',f<.5?1:0); op('a-done',f<.5?0:1);
+    $('a-sh').setAttribute('transform',`translate(${184+up*16} ${346+up*34}) rotate(-9) scale(${1+up*.16})`);
+    const o=P(t,.7,1.35); oil.forEach((c,j)=>{const a=j/18*6.283,d=100+out(o)*(40+rnd(j)*80);c.setAttribute('cx',180+Math.cos(a)*d*1.1);c.setAttribute('cy',336+Math.sin(a)*d*.75);c.setAttribute('opacity',t<.7?0:1-o)});}
+  if(k===1){const p=P(t,1.4,2.8); SIGN.forEach((g,j)=>{const z=1+p*(j<2?.62:j<4?.4:.24);$('b-'+j).setAttribute('transform',`translate(180 320) scale(${z}) translate(-180 -320)`);op('b-'+j,(j===1&&u<.2&&Math.floor(u*30)%2)?.35:1)}); $('b-far').setAttribute('transform',`translate(180 330) scale(${1+p*.16}) translate(-180 -330)`);}
+  if(k===2){let n=0;SNIP.forEach(q=>n+=out(P(t,q,q+.14))); for(let j=0;j<5;j++){let off=0;for(let q=0;q<4;q++)off+=out(P(t,SNIP[q],SNIP[q]+.2))*(j<4-q?-7:7);tr('c-'+j,180+(j-2)*52+off,360,1,off*.35)}
+    const nx=SNIP.findIndex(q=>t<q+.1), q=SNIP[nx<0?3:nx], prev=nx<=0?SNIP[0]:SNIP[nx-1], m=nx<=0?1:io(P(t,prev+.1,q-.12)), gi=nx<0?3:nx, x=j=>180+(1.5-j)*52;
+    const cx=gi===0?x(0):x(gi-1)+(x(gi)-x(gi-1))*m, close=P(t,q-.12,q)*(1-P(t,q+.02,q+.1)); tr('c-sc',cx,492-out(P(t,q-.14,q))*26+P(t,q,q+.1)*26,.98,90); $('c-up').setAttribute('transform',`rotate(${17*(1-close)})`); $('c-dn').setAttribute('transform',`rotate(${-17*(1-close)})`);}
+  if(k===3){BP.forEach((b,j)=>{const p=P(t,PLATE[j],PLATE[j]+.24);tr('d-'+j,b[0],b[1],(1.7-.7*back(p))*1.06,(1-p)*24);op('d-'+j,p>0?1:0)}); let sh=0;PLATE.forEach(q=>{const p=P(t,q+.1,q+.26);if(p>0&&p<1)sh=Math.sin(p*12)*2.4*(1-p)});$('d-t').setAttribute('transform',`translate(0 ${sh})`);}
+  if(k===4){const p=io(P(t,7.4,7.9)),e=io(P(t,9,9.35)),ang=38+p*82-e*60, bx=330-p*112+e*92,by=118+p*112-e*110; tr('e-b',bx,by,.8,ang); const f=P(t,7.9,9.05), y=56-f*92; $('e-liq').setAttribute('y',y);$('e-top').setAttribute('cy',y);op('e-top',f>0?1:0);
+    const on=t>7.84&&t<9.06; op('e-st',on?1:0); const bot=434+y, top=by+4; $('e-st').setAttribute('d',`M${bx-4} ${top}Q${152} ${top+10} ${150+Math.sin(t*40)*1.4} ${Math.min(bot,top+40+P(t,7.84,8)*400)}`); tr('e-g2',420-out(P(t,9.05,9.2))*168,447,1,-4+P(t,9.2,9.3)*8-P(t,9.3,9.5)*4);}
+  if(k===5){[[180,338],[182,322],[170,284],[206,366],[190,342]].forEach((b,j)=>{const p=P(t,LAY[j],LAY[j]+.22);tr('f-'+j,b[0],b[1]-(1-out(p))*120,1.5-.5*back(p),(1-p)*-30);op('f-'+j,p>0?1:0)});}
+  if(k===6){tr('g-w',180,326,1.02+u*.09,-3+u*2);}
+  if(k===7){$('h-r').setAttribute('stroke-dashoffset',829*(1-.0)-829*.0-out(P(u,0,1.1))*0+829*-out(P(u,0,1.1)));$('h-r').setAttribute('opacity',u>.02?1:0);op('h-c',Math.floor(u*3)%2?0.15:1);}
+  op('steam',[.5,0,.42,.3,0,0,.22,0][k]); if([0,2,3,6].includes(k)) for(let j=0;j<4;j++){const q=((t*.55+j*.25)%1);$('st'+j).setAttribute('transform',`translate(${110+j*46+Math.sin(t*2+j)*12} ${400-q*330}) scale(${.6+q})`);op('st'+j,Math.sin(q*Math.PI)*.8)}
+  const c=CAPS.find(c=>t>=c[0]&&t<c[1]); op('cap',c?1:0); if(c){const z=c[0]===0?1:back(P(t,c[0],c[0]+.2)),m=c[2].match(/^(.*?) ([가-힣]+)$/),T=$('ct'); const key=c[2]; if(T.dataset.k!==key){T.dataset.k=key;T.innerHTML=m?`<tspan x="180" font-size="35">${m[1]}</tspan><tspan x="180" dy="50" font-size="50" fill="#ffd23e">${m[2]}</tspan>`:`<tspan x="180" font-size="39">${c[2]}</tspan>`} $('cap').setAttribute('transform',`translate(180 ${c[0]===0?132:104}) scale(${.6+.4*z}) translate(-180 0)`);}
+  $('head').style.left=t/D*100+'%'; $('time').textContent=`0:${t.toFixed(1).padStart(4,'0')} / 0:15.0`; $('seek').value=t; $('seek').setAttribute('aria-valuetext',`${t.toFixed(1)} seconds, ${s.t}`);
+  if(k!==cur){cur=k;const r=document.documentElement.style;r.setProperty('--flood',s.flood);r.setProperty('--word',s.word);r.setProperty('--ink',s.ink);$('word').textContent=s.ko;$('nn').textContent=`Shot ${k+1} of 8`;$('nt').textContent=s.t;$('np').textContent=s.p;}
+}
+
+/* ---------- timeline, sheet, clips ---------- */
+const bar=(a,b,txt,x='')=>`<i style="left:${a/D*100}%;width:calc(${(b-a)/D*100}% - 2px);${x}">${txt}</i>`;
+$('rp').innerHTML=SHOTS.map(s=>bar(s.a,s.b,s.s,`background:${s.flood==='#17110f'?'#4a403b':s.flood};color:${s.flood==='#17110f'?'#fff':s.ink}`)).join('');
+$('rc').innerHTML=CAPS.map(c=>bar(c[0],c[1],c[2])).join('');
+$('rs').innerHTML=SFX.map(x=>`<i style="left:${x/D*100}%"></i>`).join('')+`<i class="hush" style="left:${12/D*100}%;right:${100-13.15/D*100}%">quiet</i>`;
+$('rv').innerHTML=VO.filter(v=>!v.hush).map(v=>bar(v.a,v.b,'open')).join('');
+$('sheet').innerHTML=VO.map(v=>{const l=v.b-v.a;return `<tr class="${v.hush?'hush':''}"><td>0:${v.a.toFixed(1).padStart(4,'0')} to 0:${v.b.toFixed(1).padStart(4,'0')}</td><td class="num">${v.hush?'Say nothing':`About ${Math.round(l*2.5)} words`}</td><td>${v.on}</td><td>${v.hush?'Let the kitchen be heard.':v.say}</td></tr>`}).join('');
+$('grid').innerHTML=EDITS.map(e=>`<figure><div class="vid"><video src="media/${e.f}.mp4" poster="media/${e.f}.jpg" playsinline preload="none"></video><button type="button" aria-label="Play ${e.t} with sound"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l11 7-11 7z"/></svg>Play, ${e.s}</button></div><figcaption><h3>${e.t}</h3><p>${e.p}</p></figcaption></figure>`).join('');
+$('more').innerHTML=MORE_LINKS.map(m=>`<li><a href="${m.url}" target="_blank" rel="noopener"><b>${m.title}</b><span>${m.note}</span></a></li>`).join('');
+document.querySelectorAll('.vid').forEach(b=>{const v=b.querySelector('video'),p=b.querySelector('button');p.onclick=()=>{setPlay(false);document.querySelectorAll('video').forEach(o=>o!==v&&o.pause());v.controls=true;p.hidden=true;p.style.display='none';v.play()};v.onended=()=>{v.controls=false;p.hidden=false;p.style.display=''}});
+
+/* ---------- clock ---------- */
+let T=0,last=0,playing=false,seen=true;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function setPlay(p){playing=p;$('pl').textContent=p?'Pause':'Play';$('pi').setAttribute('d',p?'M3 2h4v12H3zM9 2h4v12H9z':'M3 1l11 7-11 7z');if(p){last=performance.now();requestAnimationFrame(tick)}}
+function tick(n){if(!playing)return;if(seen){T+=Math.min(.1,(n-last)/1000);if(T>=D)T=0;draw(T)}last=n;requestAnimationFrame(tick)}
+$('play').onclick=()=>setPlay(!playing);
+$('seek').oninput=e=>{setPlay(false);T=Math.min(14.95,+e.target.value);draw(T)};
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe($('reel'));
+const q=new URLSearchParams(location.search).get('t');
+if(q!==null){T=+q;draw(T);setPlay(false)}else if(calm){T=6.9;draw(T);setPlay(false)}else{draw(0);setPlay(true)}
+</script>
+</body>
+</html>
